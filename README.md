@@ -294,6 +294,17 @@ Both use generated placeholder images and made-up details.
   schedule from access/ceremony times, a kit list, money and settings; `#academy`, Alice's console with all students'
   enquiries, bookings and flags, an editor for her method (tips and messages update every student's app) and a
   broadcast to all students. Method wording, students and brides are sample data; data lives in localStorage.
+- `bridal-hairstyles/enrol/`: student acquisition (enrolment) system for Alice's "Jumpstart into Bridal Hair" founding
+  group (Feb 2027; normal price £600, founding price ends Sun 20 Dec 2026, Klarna). Built after she said "let's speak
+  once I monetise", so it's pitched as paid from enrolments. Four views: `#page`, the course page a hairdresser opens
+  from her bio/DMs (voice note, brochure, live countdown, places left, Klarna in 3 / pay in full / £100 deposit,
+  agreement accepted on the spot, and "Waiting on payday?", which holds the price and schedules a payday reminder);
+  `#follow`, the WhatsApp sequence per person (welcome + brochure, didn't-open nudge, payday reminder, 3 days to go,
+  last call, you're in, balance reminder, waitlist) with on/off switches and send now / skip; `#desk`, Alice's board
+  (just asked, brochure sent, waiting on money, place held, enrolled), places taken, money in, add someone from DMs,
+  sources; `#deal`, today vs with the system and the offer (£0 upfront, fee per enrolment, monthly price agreed after).
+  Numbers live in `CONFIG` (`C`) at the top of the script: **`founding: 450` is a sample, swap in her real founding
+  price** (hidden in her screenshot), `fee: 50`. Course wording, agreement and people are sample data; localStorage.
 - `preshita-bafna`: Preshita Bafna, luxe bridal makeup artist, Mumbai & worldwide (Instagram
   @preshita_bafna_themakeupartist, WhatsApp +91 82374 78901; team @meerasakhrani since 2019, 500+ brides,
   destination specialist, runs a 2026 masterclass). She books through Instagram DMs and WhatsApp, and her team replies

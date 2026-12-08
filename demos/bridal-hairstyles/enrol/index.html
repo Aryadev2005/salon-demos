@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jumpstart into Bridal Hair · Enrolment system (demo for Alice)</title>
+<meta property="og:title" content="Fill your founding group without chasing anyone">
+<meta property="og:description" content="A private demo for Alice Paonessa: course page, Klarna checkout, automatic WhatsApp follow-ups and your enrolment dashboard.">
+<meta property="og:image" content="../img/alice.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--blush:#F8F0EC;--blush2:#F1DED5;--peach:#DCA27D;--peach-d:#B97E58;--peach-t:#E0B39B;--ink:#3C3936;--muted:#7A726C;--line:#EADFD8;--soft:#FAF7F5;--ok:#5E7A5B;--okbg:#E8EFE6;--warn:#A8574A;--warnbg:#FBEDE4;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:300 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
+.it{font-style:italic;color:var(--peach-t)}
+.kick{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--peach-d);margin:0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--peach);background:#fff;padding:12px 18px;font:400 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.solid{background:var(--peach);color:#fff}
+.btn.solid:hover{background:var(--peach-d)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.wa{background:#25D366;border-color:#25D366;color:#fff}
+.btn.block{width:100%}
+.btn.sm{padding:8px 10px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--peach-d);outline-offset:2px}
+
+.pbar{background:var(--blush);font-size:12.5px;color:var(--muted)}
+.pbar .wrap{max-width:1180px;margin:0 auto;padding:7px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo{background:var(--ink);color:#EDE6E0;position:sticky;top:0;z-index:50}
+.demo .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo b{font:400 18px/1 var(--serif);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{font-size:13px;text-decoration:none;padding:7px 12px;border:1px solid #5a534d;color:#EDE6E0}
+.tabs a.on{background:var(--peach);border-color:var(--peach);color:#fff}
+.intro{max-width:1180px;margin:0 auto;padding:22px 18px 6px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.intro h1{font-size:clamp(30px,4vw,46px)}
+.intro p{margin:8px 0 0;max-width:680px}
+.view{display:none}
+.view.on{display:block}
+.stage-wrap{max-width:1180px;margin:0 auto;padding:18px 18px 70px;display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+.explain{position:sticky;top:76px}
+.explain h2{font-size:34px;margin:10px 0 12px}
+.explain ul{list-style:none;padding:0;margin:16px 0 0}
+.explain li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.explain li::before{content:"✓";position:absolute;left:2px;top:11px;color:var(--ok)}
+.vs{margin-top:20px;padding:14px 16px;background:var(--blush);border-left:3px solid var(--peach);font-size:14.5px}
+
+/* phone */
+.phone{width:390px;max-width:100%;height:800px;background:#fff;border:10px solid #2b2724;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);margin:0 auto}
+.screen{height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#2b2724;border-radius:0 0 16px 16px;z-index:5}
+
+/* course page */
+.hero{position:relative;height:330px;background:#ddd center 22%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,57,54,0) 35%,rgba(60,57,54,.82))}
+.hero .t{position:absolute;left:20px;right:20px;bottom:18px;color:#fff;z-index:2}
+.hero h2{font-size:38px;line-height:1}
+.hero .by{font-size:13px;letter-spacing:.06em;opacity:.92;margin-top:8px}
+.found{position:absolute;top:36px;left:16px;z-index:2;background:#fff;padding:6px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--peach-d)}
+.cd{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cd small{font-size:11.5px;letter-spacing:.06em;opacity:.8;display:block}
+.cd .n{display:flex;gap:10px;text-align:center}
+.cd .n b{font:400 26px/1 var(--serif);display:block}
+.cd .n i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.seats{display:flex;gap:4px;margin-top:8px}
+.seats span{width:18px;height:6px;background:#6b645e}
+.seats span.t{background:var(--peach)}
+.pb{padding:20px}
+.vn{display:flex;align-items:center;gap:12px;background:var(--blush);padding:12px 14px;margin-bottom:20px}
+.vn img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.vn button{width:36px;height:36px;border-radius:50%;border:0;background:var(--peach);color:#fff;font-size:13px;flex:none}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:28px}
+.wave i{flex:1;background:var(--peach-t);border-radius:2px}
+.wave i.p{background:var(--peach-d)}
+.vn small{font-size:12px;color:var(--muted)}
+.h3{font:400 24px/1.1 var(--serif);margin:0 0 10px}
+.learn{list-style:none;padding:0;margin:0 0 20px}
+.learn li{padding:9px 0 9px 24px;border-bottom:1px solid var(--line);font-size:14.5px;position:relative}
+.learn li::before{content:"✦";position:absolute;left:2px;color:var(--peach)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.facts div{border:1px solid var(--line);padding:10px 12px;font-size:13.5px}
+.facts span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.price{text-align:center;padding:18px;border:1px solid var(--peach-t);margin-bottom:14px}
+.price s{color:var(--muted);font-size:16px}
+.price b{font:400 48px/1 var(--serif);display:block;margin:4px 0}
+.price small{font-size:12.5px;color:var(--muted)}
+.opt{display:block;border:1px solid var(--line);padding:13px 14px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.opt input{accent-color:var(--peach-d);margin-right:8px}
+.opt small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 0 26px}
+.opt.on{border-color:var(--peach);background:var(--blush)}
+.klarna{display:inline-block;background:#FFB3C7;color:#17120F;font:500 11px/1 var(--sans);padding:3px 6px;border-radius:4px;margin-left:4px}
+.lab{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.in{width:100%;font:inherit;font-size:16px;padding:10px 2px;border:0;border-bottom:1px solid var(--peach-t);background:transparent;color:var(--ink);border-radius:0}
+.in:focus{outline:none;border-color:var(--peach-d)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 12px;font-size:13.5px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
+.chk input{width:18px;height:18px;accent-color:var(--peach-d);margin-top:2px;flex:none}
+.link{background:none;border:0;padding:0;text-decoration:underline;color:var(--peach-d)}
+.notyet{text-align:center;margin:14px 0 4px;font-size:14px}
+.done{text-align:center;padding:50px 22px 30px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-size:28px;margin:0 auto 16px}
+.done h3{font-size:34px;margin-bottom:8px}
+.rec{text-align:left;background:var(--soft);border:1px solid var(--line);padding:14px;margin:18px 0;font-size:14px}
+.rec div{display:flex;justify-content:space-between;padding:3px 0}
+.foot{padding:16px 20px 30px;font-size:12px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.paysheet{position:absolute;inset:0;background:rgba(43,39,36,.55);z-index:20;display:flex;align-items:flex-end}
+.paysheet .pp{background:#fff;width:100%;padding:22px 20px 30px;border-radius:18px 18px 0 0}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--peach-d);border-radius:50%;animation:sp 0.8s linear infinite;margin:10px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sheet{position:absolute;inset:0;background:#fff;z-index:30;overflow-y:auto;padding:40px 20px 30px;font-size:14px}
+.sheet h3{font-size:28px;margin-bottom:10px}
+.sheet ol{padding-left:18px}
+.sheet li{margin-bottom:8px}
+
+/* whatsapp chat */
+.wa-top{background:#F0F2F5;padding:34px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e2e2e2;position:sticky;top:0;z-index:3}
+.wa-top img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.wa-top b{font-weight:500;font-size:15px;display:block}
+.wa-top small{font-size:12px;color:#667781}
+.wa-body{background:#EFE7DE;min-height:calc(100% - 82px);padding:14px 10px 40px}
+.day{text-align:center;margin:10px 0}
+.day span{background:#fff;font-size:11.5px;padding:4px 10px;border-radius:7px;color:#54656F}
+.bub{max-width:84%;padding:7px 10px 18px;border-radius:8px;font-size:14px;line-height:1.4;position:relative;margin:4px 0;white-space:pre-line;box-shadow:0 1px .5px rgba(0,0,0,.13);font-weight:400}
+.bub.out{background:#D9FDD3;margin-left:auto}
+.bub.in{background:#fff}
+.bub time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.bub.sched{background:#fff;border:1.5px dashed var(--peach);opacity:.92;box-shadow:none}
+.bub .tag{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--peach-d);margin-bottom:4px;font-weight:500}
+.bub .att{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12.5px}
+.bub .att i{font-style:normal;background:#E2574C;color:#fff;font-size:9px;padding:3px 4px;border-radius:2px}
+.bub .row{display:flex;gap:6px;margin-top:8px}
+.bub .row button{font-size:11px;border:1px solid var(--peach);background:#fff;padding:5px 8px;letter-spacing:.04em}
+.seq{list-style:none;padding:0;margin:16px 0 0}
+.seq li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.seq li b{font-weight:500;display:block}
+.seq li small{color:var(--muted);font-size:12.5px}
+.sw{position:relative;width:40px;height:22px;flex:none;margin-top:2px}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#d6cfca;border-radius:22px;transition:.2s;cursor:pointer}
+.sw span::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::before{transform:translateX(18px)}
+.pick{width:100%;font:inherit;padding:10px;border:1px solid var(--line);background:#fff;margin-top:6px}
+
+/* desk */
+.desk{max-width:1180px;margin:0 auto;padding:10px 18px 80px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}
+.kpis>div{background:#fff;border:1px solid var(--line);padding:16px}
+.kpis b{font:400 38px/1 var(--serif);display:block}
+.kpis small{color:var(--muted);font-size:13px}
+.meter{height:6px;background:var(--line);margin-top:10px}
+.meter i{display:block;height:100%;background:var(--peach)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:#fff;border:1px solid var(--line);padding:12px;min-height:200px}
+.col h4{font:500 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:10px}
+.col h4 em{font-style:normal;color:var(--peach-d)}
+.card{border:1px solid var(--line);padding:11px;margin-bottom:9px;background:var(--soft);font-size:13.5px}
+.card b{font:400 19px/1.1 var(--serif);display:block}
+.card .src{font-size:11.5px;color:var(--muted)}
+.card .nx{margin:8px 0;padding:7px 8px;background:#fff;border-left:2px solid var(--peach);font-size:12.5px}
+.card .nx span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--peach-d)}
+.card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.card .money{font-size:12.5px;color:var(--ok)}
+.card .flag{font-size:12px;color:var(--warn)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);padding:22px}
+.box h3{font-size:27px;margin-bottom:4px}
+.box .hint{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.bars div{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.bars i{display:block;height:10px;background:var(--peach-t)}
+
+/* deal */
+.deal{max-width:1000px;margin:0 auto;padding:10px 18px 90px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 30px}
+.cmp>div{background:#fff;border:1px solid var(--line);padding:22px}
+.cmp>div.w{border-color:var(--peach);background:var(--blush)}
+.cmp h3{font-size:26px;margin-bottom:10px}
+.cmp ol{padding-left:20px;margin:0;font-size:15px}
+.cmp li{margin-bottom:8px}
+.offer{background:var(--ink);color:#F3ECE6;padding:30px 28px;margin:10px 0 30px}
+.offer h3{font-size:36px;color:#fff;margin-bottom:14px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.terms div{border:1px solid #5a534d;padding:16px}
+.terms b{font:400 34px/1 var(--serif);color:var(--peach-t);display:block;margin-bottom:6px}
+.terms small{font-size:13.5px}
+.monthly{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 30px}
+.monthly div{background:#fff;border:1px solid var(--line);padding:16px;font-size:14px}
+.monthly b{display:block;font:400 21px/1.1 var(--serif);margin:6px 0}
+.monthly span{font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--peach-d)}
+.math{background:#fff;border:1px solid var(--line);padding:22px;margin-bottom:30px;font-size:15.5px}
+.math b{font:400 26px/1 var(--serif)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:13px 18px;font-size:14px;z-index:99;transition:transform .3s;max-width:92vw}
+.toast.show{visibility:visible;transform:translateX(-50%)}
+
+@media (max-width:900px){
+  .stage-wrap{grid-template-columns:1fr}
+  .explain{position:static}
+  .intro{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .two,.cmp{grid-template-columns:1fr}
+  .terms,.monthly{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:repeat(5,230px)}
+}
+@media (max-width:480px){
+  .phone{border:0;border-radius:0;height:auto;min-height:100vh;box-shadow:none;width:100%}
+  .notch{display:none}
+  .screen{height:auto;overflow:visible}
+  .stage-wrap{padding:0 0 60px;gap:0}
+  .explain{padding:18px}
+  .paysheet,.sheet{position:fixed}
+  .wa-top{padding-top:12px}
+  .terms,.monthly,.frm{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="pbar"><div class="wrap"><span>A private demo, made for <b>Alice Paonessa</b> · Bridal Hairstyles, Wilford</span><span>by Aryadev · <a href="https://www.codzo.in" target="_blank" rel="noopener">Codzo</a></span></div></div>
+<div class="demo"><div class="in">
+  <span><b>Jumpstart into Bridal Hair</b> <span style="opacity:.6;font-size:12.5px;margin-left:6px">Enrolment system · demo for Alice</span></span>
+  <nav class="tabs" aria-label="Demo views">
+    <a href="#page" data-v="page">1 · Course page</a>
+    <a href="#follow" data-v="follow">2 · Follow-ups</a>
+    <a href="#desk" data-v="desk">3 · Your enrolments</a>
+    <a href="#deal" data-v="deal">4 · How we'd work</a>
+  </nav>
+</div></div>
+
+<div class="intro">
+  <div><p class="kick">For Alice Paonessa</p>
+  <h1>Fill your founding group by Sunday 20th, <span class="it">without chasing anyone.</span></h1>
+  <p class="muted">Right now every student costs you a voice note, a PDF, an email on Monday and a lot of waiting. This puts all of that into one link. Try it in order: enrol as a student, see the follow-ups she gets, then see your dashboard.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="../academy/">Student booking kit</a><a class="btn" href="../">Your website demo</a></div>
+</div>
+
+<!-- 1 -->
+<section class="view" id="v-page"><div class="stage-wrap">
+  <div class="explain">
+    <p class="kick">1 · What a hairdresser sees</p>
+    <h2>One link that does <span class="it">your whole pitch.</span></h2>
+    <p class="muted">The link goes in your Instagram bio, your stories and every DM. Everything you send by hand today is on one page, and she can say yes the moment she's ready, even at 11pm.</p>
+    <ul>
+      <li>Your voice note and brochure, on the page</li>
+      <li>A live countdown to Sunday 20 December, and the places left</li>
+      <li>Pay in full, <b>Klarna</b> in 3, or a deposit to hold her place</li>
+      <li>She agrees to your course agreement on the spot. No “I'll email it Monday”</li>
+      <li><b>“Waiting on money?”</b> She picks her payday and the system reminds her that day, with her founding price still held</li>
+    </ul>
+    <div class="vs"><b>Try it:</b> enrol, or tap “Waiting on payday?”. Then open <a href="#desk">3 · Your enrolments</a> to see her arrive.</div>
+  </div>
+  <div class="phone"><div class="notch"></div><div class="screen" id="pageScreen"></div></div>
+</div></section>
+
+<!-- 2 -->
+<section class="view" id="v-follow"><div class="stage-wrap">
+  <div class="explain">
+    <p class="kick">2 · The follow-ups</p>
+    <h2>Nobody goes quiet <span class="it">by accident.</span></h2>
+    <p class="muted">Each person gets the right WhatsApp message at the right time, written in your voice. You can switch any of them off, or send one yourself early.</p>
+    <label class="lab" for="leadPick">Show the messages for</label>
+    <select id="leadPick" class="pick"></select>
+    <ul class="seq" id="seqList"></ul>
+    <div class="vs">Messages go from your own WhatsApp Business number, so replies come straight to you.</div>
+  </div>
+  <div class="phone"><div class="notch"></div><div class="screen" id="chatScreen"></div></div>
+</div></section>
+
+<!-- 3 -->
+<section class="view" id="v-desk"><div class="desk">
+  <p class="kick" style="margin-top:6px">3 · What only you see</p>
+  <h2 style="font-size:clamp(32px,4vw,48px);margin:8px 0 6px">Your founding group, <span class="it">at a glance.</span></h2>
+  <p class="muted" style="max-width:740px;margin:0">Everyone who's shown interest, where they are, the money in, and the next message that goes out without you. People in sample data are made up. Anyone you enrol in tab 1 appears here.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="board" id="board"></div>
+  <div class="two">
+    <div class="box"><h3>Add someone from your DMs</h3><p class="hint">She messaged you on Instagram? Add her here and she gets your voice note, brochure and link straight away.</p>
+      <div class="frm">
+        <div><label class="lab" for="aName">Name</label><input id="aName" class="in" placeholder="e.g. Lauren"></div>
+        <div><label class="lab" for="aPhone">WhatsApp</label><input id="aPhone" class="in" inputmode="tel" placeholder="07…"></div>
+        <div><label class="lab" for="aStage">Where is she?</label><select id="aStage" class="in"><option value="new">Just asked about the course</option><option value="waiting">Loves it, waiting on money</option></select></div>
+        <div><label class="lab" for="aSrc">Found you on</label><select id="aSrc" class="in"><option>Instagram</option><option>TikTok</option><option>Referral</option><option>Facebook</option></select></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="aAdd">Add and send welcome</button><button class="btn" id="reset">Reset demo</button></div>
+    </div>
+    <div class="box"><h3>Where your students come from</h3><p class="hint">So you know where to post more.</p><div class="bars" id="bars"></div>
+      <p class="hint" style="margin-top:14px" id="wl"></p></div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<section class="view" id="v-deal"><div class="deal">
+  <p class="kick" style="margin-top:6px">4 · How we'd work</p>
+  <h2 style="font-size:clamp(32px,4vw,48px);margin:8px 0 6px">You said: let's talk once you've made a bit. <span class="it">So it's paid from enrolments.</span></h2>
+  <div class="cmp">
+    <div><h3>Today</h3><ol>
+      <li>Someone shows interest in your DMs</li>
+      <li>You record a voice note and send the brochure</li>
+      <li>“OMG this looks insane hun”… then she's waiting on money</li>
+      <li>You email the agreement and payment link on Monday</li>
+      <li>You remember to chase her. Or you don't, and Sunday passes</li></ol></div>
+    <div class="w"><h3>With the system</h3><ol>
+      <li>She taps your link in your bio or DM</li>
+      <li>Voice note, brochure, price and countdown in one place</li>
+      <li>She pays in full, uses Klarna, or holds her place with a deposit</li>
+      <li>Agreement accepted and welcome sent straight away</li>
+      <li>Waiting on payday? She's reminded that day. You chase nobody</li></ol></div>
+  </div>
+  <div class="offer">
+    <h3>Nothing upfront. You pay when students enrol.</h3>
+    <div class="terms">
+      <div><b>£0</b><small>to set up. Live within 3 days of your yes, well before Sunday 20 December.</small></div>
+      <div><b id="feeT">£50</b><small>for each student who enrols through the system. Nobody enrols, you pay nothing.</small></div>
+      <div><b>Yours</b><small>Your course, your brochure, your WhatsApp, your students' details. Payments go straight to your account.</small></div>
+    </div>
+    <p style="margin:0;font-size:14.5px;opacity:.9">After this group we keep it running for every new group, and agree a monthly price based on what it has brought in. If it hasn't earned its keep, you walk away.</p>
+  </div>
+  <div class="math" id="math"></div>
+  <h3 style="font-size:30px">Then it fills every group, <span class="it">every month.</span></h3>
+  <div class="monthly">
+    <div><span>01</span><b>Post</b>Your reels and stories point to one link, not “DM me for details”.</div>
+    <div><span>02</span><b>Waitlist</b>Between groups, people join the waitlist for the next date instead of drifting off.</div>
+    <div><span>03</span><b>Launch</b>New dates open to the waitlist first, with a founding price and a deadline.</div>
+    <div><span>04</span><b>Graduate</b>Students leave with the <a href="../academy/">booking kit</a>, and every bride sees “Trained by Alice”.</div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" id="replyA" target="_blank" rel="noopener">Yes, set it up before Sunday</a><a class="btn" href="#page">Try it again</a></div>
+  <p class="muted" style="font-size:13px;margin-top:18px">Demo notes: the founding price, places, course wording and the people on the dashboard are samples, swapped for your real ones before anything goes live. No real payments are taken in this demo. Klarna is offered subject to Klarna's own checks.</p>
+</div></section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- settings (swap in Alice's real numbers) ---------- */
+const C = {
+  course: "Jumpstart into Bridal Hair",
+  starts: "February 2027",
+  where: "Wilford, Nottingham",
+  full: 600,             // normal price (from her message)
+  founding: 450,         // SAMPLE founding price: replace with Alice's real one
+  deposit: 100,
+  balanceBy: "2027-01-24",
+  seats: 6,
+  deadline: "2026-12-20T23:59:00Z",   // Sunday 20 December, 11:59pm UK time
+  fee: 50,               // Aryadev's fee per enrolment
+  alicePhone: "447546606107",
+  aryaPhone: "447576232092"
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const gbp = n => "£" + Math.round(n).toLocaleString("en-GB");
+const D = s => new Date(s);
+const niceD = d => `${DW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+const hm = d => `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+const at = (dayIso, h, m=0) => { const d = new Date(dayIso.slice(0,10) + "T00:00:00"); d.setHours(h, m, 0, 0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const DEADLINE = D(C.deadline);
+const NOW = () => new Date();
+const klarna3 = () => (C.founding / 3).toFixed(2).replace(/\.00$/, "");
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2800); }
+
+/* ---------- sample people ---------- */
+function daysAgo(n, h=19){ const d = addDays(NOW(), -n); d.setHours(h, 12, 0, 0); return d.toISOString(); }
+function sample(){
+  const pay = addDays(NOW(), 5); pay.setHours(10,0,0,0);
+  return [
+    {id:"s1", name:"Gemma R.", phone:"", src:"Instagram", stage:"enrolled", plan:"full", paid:C.founding, added:daysAgo(6), enrolled:daysAgo(5)},
+    {id:"s2", name:"Hannah L.", phone:"", src:"Referral", stage:"enrolled", plan:"klarna", paid:C.founding, added:daysAgo(4), enrolled:daysAgo(3)},
+    {id:"s3", name:"Priya S.", phone:"", src:"Instagram", stage:"held", plan:"deposit", paid:C.deposit, added:daysAgo(3), enrolled:daysAgo(2)},
+    {id:"s4", name:"Jess M.", phone:"", src:"Instagram", stage:"waiting", payday:pay.toISOString(), added:daysAgo(1,9),
+      replies:[{at:daysAgo(1,10), text:"OMG this looks insane hun"},{at:daysAgo(1,10), text:"Am waiting on some money to hit my account so hopefully it will come in time so I can start this as soon as possible x"}]},
+    {id:"s5", name:"Olivia T.", phone:"", src:"TikTok", stage:"sent", opened:false, added:daysAgo(2)},
+    {id:"s6", name:"Abbie W.", phone:"", src:"Instagram", stage:"sent", opened:true, added:daysAgo(1,20)},
+    {id:"s7", name:"Megan K.", phone:"", src:"Facebook", stage:"new", added:new Date(NOW().getTime() - 6*60000).toISOString()}
+  ];
+}
+let leads = st.get("en.leads", null) || sample();
+let seqOff = st.get("en.seqOff", {});
+let sentEarly = st.get("en.sent", {});
+const save = () => { st.set("en.leads", leads); st.set("en.seqOff", seqOff); st.set("en.sent", sentEarly); };
+const taken = () => leads.filter(l => l.stage === "enrolled" || l.stage === "held").length;
+const left = () => Math.max(0, C.seats - taken());
+const daysLeft = () => Math.max(0, Math.ceil((DEADLINE - NOW()) / 864e5));
+
+/* ---------- message sequence ---------- */
+const fill = (t, l) => t.replace(/\{name\}/g, (l.name||"lovely").split(" ")[0]).replace(/\{price\}/g, gbp(C.founding)).replace(/\{full\}/g, gbp(C.full))
+  .replace(/\{left\}/g, left()).replace(/\{k3\}/g, "£" + klarna3()).replace(/\{dep\}/g, gbp(C.deposit)).replace(/\{bal\}/g, gbp(C.founding - C.deposit))
+  .replace(/\{balBy\}/g, niceD(D(C.balanceBy + "T12:00:00"))).replace(/\{starts\}/g, C.starts);
+const SEQ = [
+  {k:"welcome", title:"Welcome: voice note + brochure", when:"The moment she asks", att:true,
+   text:"Ciao {name}! 🤍 As promised, here's everything about Jumpstart into Bridal Hair.\n\nYou can listen to my voice note, read the brochure and save your place here:\nbridalhairstyles.co.uk/jumpstart\n\nFounding price is {price} instead of {full} until Sunday 20 December. Any questions, just ask x"},
+  {k:"nudge", title:"Didn't open the link", when:"24 hours later, only if she hasn't looked",
+   text:"Hi {name}, just checking the brochure came through ok? 😊 Happy to answer anything, or jump on a quick call x"},
+  {k:"payday", title:"Payday reminder", when:"On the day she said her money comes in",
+   text:"Morning {name}! 🤍 You said today's payday, so just a little reminder your founding place is still held at {price}.\n\nIf it helps, Klarna splits it into 3 payments of {k3}, or {dep} holds your place and the rest is due by {balBy}.\n\nbridalhairstyles.co.uk/jumpstart"},
+  {k:"three", title:"3 days to go", when:"Thu 17 December, 10am",
+   text:"Hi {name}, only {left} founding places left and the price goes back to {full} on Sunday night. Didn't want you to miss it x"},
+  {k:"last", title:"Last call", when:"Sun 20 December, 10am",
+   text:"Last day today {name}! Founding price of {price} closes at midnight. If you want in, this is the link 👇\nbridalhairstyles.co.uk/jumpstart"},
+  {k:"in", title:"You're in: welcome pack", when:"As soon as she pays",
+   text:"You're in {name}! 🥂 So happy to have you in the founding group.\n\nYour signed agreement and receipt are in your email. We start {starts}. I'll send your kit list two weeks before x"},
+  {k:"balance", title:"Balance reminder (deposit only)", when:"7 days before the balance is due",
+   text:"Hi {name}, a gentle reminder your balance of {bal} is due by {balBy}. You can pay it here whenever suits: bridalhairstyles.co.uk/jumpstart/pay x"},
+  {k:"waitlist", title:"Missed it: next group", when:"Monday after the deadline",
+   text:"Hi {name}, the founding group is now full 🤍 I've popped you on the waiting list, so you'll hear about the next dates before anyone else x"}
+];
+function plan(l){
+  const out = [], add = (k, d) => { if (!seqOff[k]) out.push({k, at:d}); };
+  const added = D(l.added);
+  const isIn = l.stage === "enrolled" || l.stage === "held";
+  const direct = isIn && l.enrolled === l.added;   // enrolled straight from the page, no brochure needed
+  if (!direct) add("welcome", added);
+  if (l.stage === "sent" && !l.opened) add("nudge", new Date(added.getTime() + 864e5));
+  if (l.stage === "waiting" && l.payday) add("payday", D(l.payday));
+  if (!isIn) { add("three", at("2026-12-17", 10)); add("last", at("2026-12-20", 10)); add("waitlist", at("2026-12-21", 10)); }
+  if (isIn) add("in", D(l.enrolled || l.added));
+  if (l.stage === "held") add("balance", addDays(D(C.balanceBy + "T10:00:00"), -7));
+  out.forEach(m => { m.sent = m.at <= NOW() || !!sentEarly[l.id + ":" + m.k]; });
+  return out.sort((a,b) => a.at - b.at);
+}
+const nextMsg = l => plan(l).find(m => !m.sent);
+
+/* ---------- views ---------- */
+let view = "page";
+function show(v){
+  view = ["page","follow","desk","deal"].includes(v) ? v : "page";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + view));
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
+  ({page:renderPage, follow:renderFollow, desk:renderDesk, deal:renderDeal})[view]();
+}
+window.addEventListener("hashchange", () => { show(location.hash.slice(1).split("?")[0]); scrollTo(0,0); });
+
+/* ---------- 1. course page ---------- */
+const P = st.get("en.page", null) || {step:"browse", plan:"klarna", name:"", phone:"", ig:"", level:"Hairdresser", agree:false, payday:""};
+const saveP = () => st.set("en.page", P);
+let playing = false;
+function countdown(){
+  const ms = Math.max(0, DEADLINE - NOW());
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+  return ms ? `<div class="n"><span><b>${d}</b><i>days</i></span><span><b>${h}</b><i>hrs</i></span><span><b>${m}</b><i>min</i></span></div>` : `<div class="n"><b style="font:400 20px/1 var(--serif)">Closed</b></div>`;
+}
+function paydays(){
+  const out = []; let d = addDays(NOW(), 1);
+  while (d < DEADLINE && out.length < 6) { if ([1,2,3,4,5].includes(d.getDay())) out.push(new Date(d)); d = addDays(d, 1); }
+  return out;
+}
+function renderPage(){
+  const s = $("#pageScreen");
+  if (P.step === "done") {
+    const l = leads.find(x => x.id === P.leadId) || {};
+    s.innerHTML = `<div class="done"><div class="tick">✓</div><h3>You're in, ${esc((P.name||"").split(" ")[0])}!</h3>
+      <p class="muted" style="margin:0">Place ${taken()} of ${C.seats} in the founding group.</p>
+      <div class="rec"><div><span>Course</span><span>${C.course}</span></div><div><span>Starts</span><span>${C.starts}</span></div>
+      <div><span>${P.plan === "deposit" ? "Deposit paid" : P.plan === "klarna" ? "Klarna (3 payments)" : "Paid in full"}</span><span>${gbp(l.paid || 0)}</span></div>
+      ${P.plan === "deposit" ? `<div><span>Balance due by ${niceD(D(C.balanceBy+"T12:00:00"))}</span><span>${gbp(C.founding - C.deposit)}</span></div>` : ""}
+      <div><span>Agreement</span><span>Accepted ✓</span></div></div>
+      <p style="font-size:14px">Your receipt and agreement are on their way to your email, and Alice has sent you a WhatsApp.</p>
+      <div style="display:grid;gap:8px;margin-top:16px"><a class="btn solid" href="#follow?lead=${esc(P.leadId)}">See her WhatsApp →</a><a class="btn" href="#desk">See your dashboard →</a><button class="btn" id="again">Enrol someone else</button></div></div>`;
+    $("#again").onclick = () => { Object.assign(P, {step:"browse", name:"", phone:"", ig:"", agree:false, payday:""}); saveP(); renderPage(); };
+    return;
+  }
+  if (P.step === "reminded") {
+    s.innerHTML = `<div class="done"><div class="tick">🤍</div><h3>Your place is held</h3>
+      <p>We'll WhatsApp you on <b>${niceD(D(P.payday))}</b> with your link. Your founding price of <b>${gbp(C.founding)}</b> is kept for you until Sunday 20 December.</p>
+      <div style="display:grid;gap:8px;margin-top:20px"><a class="btn solid" href="#follow?lead=${esc(P.leadId)}">See the reminder she'll get →</a><a class="btn" href="#desk">See your dashboard →</a><button class="btn" id="again">Start again</button></div></div>`;
+    $("#again").onclick = () => { Object.assign(P, {step:"browse", name:"", phone:"", agree:false, payday:""}); saveP(); renderPage(); };
+    return;
+  }
+  const l = left();
+  const waves = Array.from({length:34}, (_, i) => `<i style="height:${30 + Math.round(60*Math.abs(Math.sin(i*1.7)))}%"></i>`).join("");
+  s.innerHTML = `
+  <div class="hero" style="background-image:url(../img/alice.jpg)"><span class="found">Founding group · ${C.seats} places</span>
+    <div class="t"><h2>${C.course}</h2><div class="by">with Alice Paonessa · ${C.where}</div></div></div>
+  <div class="cd"><div><small>Founding price ends Sun 20 Dec</small><div class="seats">${Array.from({length:C.seats},(_,i)=>`<span class="${i < C.seats - l ? "t" : ""}"></span>`).join("")}</div><small style="margin-top:6px">${l} of ${C.seats} places left</small></div>${countdown()}</div>
+  <div class="pb">
+    <div class="vn"><img src="../img/alice-phone.jpg" alt=""><button id="play" aria-label="Play Alice's voice note">${playing ? "❚❚" : "▶"}</button><div style="flex:1"><div class="wave" id="wave">${waves}</div><small>A message from Alice · 1:18</small></div></div>
+    <h3 class="h3">What you'll learn</h3>
+    <ul class="learn"><li>Bridal consultations and trials that turn into bookings</li><li>Classic and textured updos that last all day</li><li>Hollywood waves and soft glam</li><li>Veils, accessories and pinning secrets</li><li>Pricing, deposits and booking your first brides</li><li>You graduate with your own bride booking kit</li></ul>
+    <div class="facts"><div><span>Starts</span>${C.starts}</div><div><span>Where</span>Alice's studio, Wilford</div><div><span>Group</span>Small, ${C.seats} max</div><div><span>Level</span>Hairdressers ready for brides</div></div>
+    <button class="btn block" id="bro" style="margin-bottom:22px">📄 Read the brochure (3 pages)</button>
+    <div class="price"><s>${gbp(C.full)}</s><b>${gbp(C.founding)}</b><small>founding price until Sunday 20 December</small></div>
+    <label class="opt ${P.plan==="klarna"?"on":""}"><input type="radio" name="plan" value="klarna" ${P.plan==="klarna"?"checked":""}>Pay in 3 with <span class="klarna">Klarna</span><small>3 interest-free payments of £${klarna3()}</small></label>
+    <label class="opt ${P.plan==="full"?"on":""}"><input type="radio" name="plan" value="full" ${P.plan==="full"?"checked":""}>Pay in full · ${gbp(C.founding)}<small>Card or Apple Pay</small></label>
+    <label class="opt ${P.plan==="deposit"?"on":""}"><input type="radio" name="plan" value="deposit" ${P.plan==="deposit"?"checked":""}>Hold my place · ${gbp(C.deposit)} today<small>Rest (${gbp(C.founding - C.deposit)}) by ${niceD(D(C.balanceBy+"T12:00:00"))}</small></label>
+    <label class="lab" for="fName">Your name</label><input id="fName" class="in" autocomplete="name" value="${esc(P.name)}">
+    <label class="lab" for="fPhone">WhatsApp</label><input id="fPhone" class="in" inputmode="tel" autocomplete="tel" placeholder="07…" value="${esc(P.phone)}">
+    <label class="lab" for="fIg">Instagram (optional)</label><input id="fIg" class="in" placeholder="@" value="${esc(P.ig)}">
+    <span class="lab">Where are you now?</span>
+    <div class="chips">${["Hairdresser","Already doing some brides","Just starting out"].map(x => `<button class="chip" data-lv="${x}" aria-pressed="${P.level===x}">${x}</button>`).join("")}</div>
+    <label class="chk"><input type="checkbox" id="fAgree" ${P.agree?"checked":""}><span>I've read and accept the <button class="link" id="agr">course agreement</button></span></label>
+    <button class="btn solid block" id="pay" ${l ? "" : "disabled"}>${l ? (P.plan==="deposit" ? `Hold my place · ${gbp(C.deposit)}` : P.plan==="klarna" ? `Continue with Klarna` : `Pay ${gbp(C.founding)}`) : "Founding group full"}</button>
+    <p class="notyet">Waiting on payday? <button class="link" id="wait">Hold my price and remind me</button></p>
+    <div id="waitBox"></div>
+    <p style="text-align:center;margin-top:18px;font-size:14px"><a target="_blank" rel="noopener" href="https://wa.me/${C.alicePhone}?text=${encodeURIComponent("Hi Alice! I have a question about Jumpstart into Bridal Hair")}">Ask Alice a question on WhatsApp</a></p>
+  </div>
+  <div class="foot">Bridal Hairstyles by Alice Paonessa · 2 Wilberforce Rd, Wilford, Nottingham<br>Demo: no real payments are taken.</div>`;
+
+  const sync = () => { P.name = $("#fName").value.trim(); P.phone = $("#fPhone").value.trim(); P.ig = $("#fIg").value.trim(); P.agree = $("#fAgree").checked; saveP(); };
+  s.querySelectorAll("input[name=plan]").forEach(r => r.onchange = () => { sync(); P.plan = r.value; saveP(); const top = s.scrollTop; renderPage(); s.scrollTop = top; });
+  s.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { sync(); P.level = b.dataset.lv; saveP(); s.querySelectorAll("[data-lv]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  ["#fName","#fPhone","#fIg","#fAgree"].forEach(id => $(id).onchange = sync);
+  $("#play").onclick = () => {
+    playing = !playing; $("#play").textContent = playing ? "❚❚" : "▶";
+    if (playing) { let i = 0; const bars = [...s.querySelectorAll("#wave i")]; clearInterval(window._vt);
+      window._vt = setInterval(() => { if (!playing || i >= bars.length) { clearInterval(window._vt); playing = false; const p = $("#play"); if (p) p.textContent = "▶"; return; } bars[i++].classList.add("p"); }, 180);
+      toast("Alice's own voice note plays here (the same one you send in DMs)."); }
+  };
+  $("#bro").onclick = () => toast("Your brochure PDF opens here: Jumpstart_into_Bridal_Hair_Feb_2027.pdf");
+  $("#agr").onclick = e => { e.preventDefault(); openAgreement(); };
+  $("#pay").onclick = () => {
+    sync();
+    if (!P.name || P.phone.replace(/\D/g,"").length < 10) { toast("Add your name and WhatsApp number."); return; }
+    if (!P.agree) { toast("Please accept the course agreement."); return; }
+    paySheet();
+  };
+  $("#wait").onclick = () => {
+    sync();
+    const box = $("#waitBox");
+    box.innerHTML = `<div style="background:var(--blush);padding:14px;margin-top:6px"><span class="lab" style="margin-top:0">When does your money come in?</span>
+      <div class="chips">${paydays().map(d => `<button class="chip" data-pd="${d.toISOString()}" aria-pressed="${P.payday && niceD(D(P.payday))===niceD(d)}">${niceD(d)}</button>`).join("")}</div>
+      <p style="font-size:13px;margin:10px 0" class="muted">We'll WhatsApp you that morning. Your founding price is kept until Sunday 20th.</p>
+      <button class="btn dark block" id="waitGo">Remind me</button></div>`;
+    box.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => { P.payday = b.dataset.pd; saveP(); box.querySelectorAll("[data-pd]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    $("#waitGo").onclick = () => {
+      sync();
+      if (!P.name || P.phone.replace(/\D/g,"").length < 10) { toast("Add your name and WhatsApp number above."); return; }
+      if (!P.payday) { toast("Pick the day your money comes in."); return; }
+      const pd = D(P.payday); pd.setHours(10,0,0,0);
+      const id = "u" + Date.now();
+      leads.push({id, name:P.name, phone:P.phone, ig:P.ig, src:"Instagram", stage:"waiting", payday:pd.toISOString(), added:new Date().toISOString(), mine:true});
+      P.leadId = id; P.step = "reminded"; save(); saveP(); renderPage(); s.scrollTop = 0;
+    };
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+  };
+}
+function openAgreement(){
+  const sh = document.createElement("div"); sh.className = "sheet";
+  sh.innerHTML = `<button class="link" id="x" style="margin-bottom:14px">← Back</button><h3>Course agreement</h3><p class="muted" style="font-size:13px">Sample wording. Alice's own agreement goes here, the same one she emails today.</p>
+  <ol><li>Your place is confirmed once payment or the deposit is received.</li><li>Deposits hold your place and are non-refundable, but can move to a later group once.</li><li>Klarna payments are between you and Klarna.</li><li>Bring your own tools as per the kit list sent two weeks before the start.</li><li>Course content and materials are for your own learning and can't be shared or resold.</li></ol>`;
+  $("#pageScreen").parentElement.appendChild(sh);
+  sh.querySelector("#x").onclick = () => sh.remove();
+}
+function paySheet(){
+  const wrap = $("#pageScreen").parentElement;
+  const sh = document.createElement("div"); sh.className = "paysheet";
+  const amt = P.plan === "deposit" ? C.deposit : P.plan === "klarna" ? Number(klarna3()) : C.founding;
+  sh.innerHTML = `<div class="pp"><p class="kick">${P.plan === "klarna" ? "Klarna · Pay in 3" : "Secure checkout"}</p>
+    <h3 style="font-size:28px;margin:8px 0 4px">${P.plan === "klarna" ? `£${klarna3()} today` : gbp(amt)}</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 16px">${P.plan === "klarna" ? `then 2 more payments of £${klarna3()}, 30 days apart. Alice is paid in full straight away.` : P.plan === "deposit" ? "Holds your founding place." : C.course}</p>
+    <button class="btn solid block" id="ok">${P.plan === "klarna" ? "Confirm with Klarna" : "Pay with Apple Pay"}</button>
+    <button class="btn block" id="no" style="margin-top:8px;border:0">Cancel</button>
+    <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 0">Demo only. No money is taken.</p></div>`;
+  wrap.appendChild(sh);
+  sh.querySelector("#no").onclick = () => sh.remove();
+  sh.querySelector("#ok").onclick = () => {
+    sh.querySelector(".pp").innerHTML = `<div class="spin"></div><p style="text-align:center">Confirming…</p>`;
+    setTimeout(() => {
+      const id = "u" + Date.now(), now = new Date().toISOString();
+      leads.push({id, name:P.name, phone:P.phone, ig:P.ig, src:"Instagram", stage:P.plan === "deposit" ? "held" : "enrolled", plan:P.plan, paid:P.plan === "deposit" ? C.deposit : C.founding, added:now, enrolled:now, mine:true});
+      P.leadId = id; P.step = "done"; save(); saveP(); sh.remove(); renderPage(); $("#pageScreen").scrollTop = 0;
+      toast(`New enrolment: ${P.name}. ${left()} places left.`);
+    }, 1100);
+  };
+}
+
+/* ---------- 2. follow-ups ---------- */
+let chatLead = null;
+function renderFollow(){
+  const q = new URLSearchParams(location.hash.split("?")[1] || "");
+  if (q.get("lead")) chatLead = q.get("lead");
+  if (!leads.find(l => l.id === chatLead)) chatLead = (leads.find(l => l.stage === "waiting") || leads[0]).id;
+  const stageName = {new:"Just asked", sent:"Brochure sent", waiting:"Waiting on money", held:"Place held", enrolled:"Enrolled", missed:"Missed it"};
+  $("#leadPick").innerHTML = leads.map(l => `<option value="${l.id}" ${l.id===chatLead?"selected":""}>${esc(l.name)} · ${stageName[l.stage]}${l.mine?" (you, just now)":""}</option>`).join("");
+  $("#leadPick").onchange = e => { chatLead = e.target.value; history.replaceState(null, "", "#follow?lead=" + chatLead); renderFollow(); };
+  $("#seqList").innerHTML = SEQ.map(m => `<li><label class="sw"><input type="checkbox" data-k="${m.k}" ${seqOff[m.k]?"":"checked"}><span></span></label><div><b>${m.title}</b><small>${m.when}</small></div></li>`).join("");
+  $("#seqList").querySelectorAll("input").forEach(i => i.onchange = () => { if (i.checked) delete seqOff[i.dataset.k]; else seqOff[i.dataset.k] = true; save(); renderChat(); toast(i.checked ? "Message switched on." : "Message switched off for everyone."); });
+  renderChat();
+}
+function renderChat(){
+  const l = leads.find(x => x.id === chatLead);
+  const msgs = plan(l).map(m => ({...m, out:true}));
+  (l.replies || []).forEach(r => msgs.push({at:D(r.at), text:r.text, out:false, sent:true}));
+  msgs.sort((a,b) => a.at - b.at);
+  let lastDay = "", html = "";
+  msgs.forEach(m => {
+    const dk = niceD(m.at); if (dk !== lastDay) { html += `<div class="day"><span>${dk}</span></div>`; lastDay = dk; }
+    if (!m.out) { html += `<div class="bub in">${esc(m.text)}<time>${hm(m.at)}</time></div>`; return; }
+    const s = SEQ.find(x => x.k === m.k);
+    const att = s.att ? `<div class="att"><i>PDF</i>Jumpstart_into_Bridal_Hair_Feb_2027.pdf</div><div class="att">🎤 Voice note · 1:18</div>` : "";
+    html += m.sent
+      ? `<div class="bub out">${att}${esc(fill(s.text, l))}<time>${hm(m.at)} ✓✓</time></div>`
+      : `<div class="bub out sched"><span class="tag">Goes automatically · ${niceD(m.at)}, ${hm(m.at)}</span>${esc(fill(s.text, l))}<div class="row"><button data-send="${m.k}">Send now</button><button data-skip="${m.k}">Skip for her</button></div></div>`;
+  });
+  const first = (l.name || "").split(" ")[0];
+  $("#chatScreen").innerHTML = `<div class="wa-top"><img src="../img/alice.jpg" alt=""><div><b>${esc(l.name)}</b><small>Alice's WhatsApp Business · ${esc(first)}'s chat</small></div></div><div class="wa-body">${html}</div>`;
+  $("#chatScreen").querySelectorAll("[data-send]").forEach(b => b.onclick = () => {
+    const s = SEQ.find(x => x.k === b.dataset.send), num = (l.phone || "").replace(/\D/g,"").replace(/^0/, "44");
+    sentEarly[l.id + ":" + s.k] = true; save(); renderChat();
+    if (num.length >= 11) window.open(`https://wa.me/${num}?text=${encodeURIComponent(fill(s.text, l))}`, "_blank", "noopener");
+    else toast("Sent. (Sample person, so no real WhatsApp opened.)");
+  });
+  $("#chatScreen").querySelectorAll("[data-skip]").forEach(b => b.onclick = () => { sentEarly[l.id + ":" + b.dataset.skip] = true; save(); renderChat(); toast(`Skipped for ${first}.`); });
+}
+
+/* ---------- 3. desk ---------- */
+const COLS = [["new","Just asked"],["sent","Brochure sent"],["waiting","Waiting on money"],["held","Place held"],["enrolled","Enrolled"]];
+function renderDesk(){
+  const inMoney = leads.reduce((a,l) => a + (l.paid || 0), 0);
+  const due = leads.filter(l => l.stage === "held").reduce((a,l) => a + (C.founding - (l.paid||0)), 0);
+  const warm = leads.filter(l => ["new","sent","waiting"].includes(l.stage)).length;
+  $("#kpis").innerHTML = `
+    <div><b>${taken()} / ${C.seats}</b><small>places taken</small><div class="meter"><i style="width:${100*taken()/C.seats}%"></i></div></div>
+    <div><b>${gbp(inMoney)}</b><small>paid so far${due ? ` · ${gbp(due)} balance to come` : ""}</small></div>
+    <div><b>${warm}</b><small>interested, being followed up</small></div>
+    <div><b>${daysLeft()}</b><small>days to the founding deadline</small></div>`;
+  $("#board").innerHTML = COLS.map(([k, t]) => {
+    const list = leads.filter(l => l.stage === k);
+    return `<div class="col"><h4>${t}<em>${list.length}</em></h4>${list.map(card).join("") || `<p class="muted" style="font-size:13px">Nobody here yet.</p>`}</div>`;
+  }).join("");
+  $("#board").querySelectorAll("[data-mv]").forEach(b => b.onclick = () => {
+    const l = leads.find(x => x.id === b.dataset.mv), order = COLS.map(c => c[0]), i = order.indexOf(l.stage);
+    if (i < order.length - 1) {
+      l.stage = order[i+1];
+      if (l.stage === "waiting" && !l.payday) { const p = addDays(NOW(), 3); p.setHours(10,0,0,0); l.payday = p.toISOString(); }
+      if (l.stage === "held") { l.plan = "deposit"; l.paid = C.deposit; l.enrolled = new Date().toISOString(); }
+      if (l.stage === "enrolled") { l.paid = C.founding; l.plan = l.plan || "full"; l.enrolled = l.enrolled || new Date().toISOString(); }
+      save(); renderDesk(); toast(`${l.name} moved to “${COLS[i+1][1]}”.`);
+    }
+  });
+  const src = {}; leads.forEach(l => src[l.src] = (src[l.src] || 0) + 1);
+  const max = Math.max(...Object.values(src));
+  $("#bars").innerHTML = Object.entries(src).sort((a,b) => b[1]-a[1]).map(([k,v]) => `<div><span>${esc(k)}</span><i style="width:${100*v/max}%"></i><span>${v}</span></div>`).join("");
+  $("#wl").textContent = `If the group fills, everyone left goes onto the waiting list for the next dates automatically (${warm} right now).`;
+}
+function card(l){
+  const n = nextMsg(l), s = n && SEQ.find(x => x.k === n.k);
+  const money = l.paid ? `<div class="money">${gbp(l.paid)} paid${l.plan==="klarna" ? " · via Klarna" : l.plan==="deposit" ? ` · ${gbp(C.founding - l.paid)} to come` : ""}</div>` : "";
+  const flag = l.stage === "sent" && l.opened === false ? `<div class="flag">Hasn't opened the brochure yet</div>` : l.stage === "waiting" ? `<div class="flag">Payday: ${niceD(D(l.payday))}</div>` : "";
+  const num = (l.phone || "").replace(/\D/g,"").replace(/^0/, "44");
+  const wa = num.length >= 11 ? `https://wa.me/${num}` : `https://wa.me/?text=${encodeURIComponent(n ? fill(s.text, l) : "")}`;
+  return `<div class="card"><b>${esc(l.name)}</b><span class="src">${esc(l.src)}${l.mine ? " · you, just now" : ""}</span>${money}${flag}
+    ${n ? `<div class="nx"><span>Next, automatically · ${niceD(n.at)}</span>${s.title}</div>` : `<div class="nx"><span>All done</span>Nothing left to send</div>`}
+    <div class="acts"><a class="btn sm" href="#follow?lead=${l.id}">Chat</a><a class="btn sm wa" target="_blank" rel="noopener" href="${wa}">WhatsApp</a>${l.stage !== "enrolled" ? `<button class="btn sm" data-mv="${l.id}">Move →</button>` : ""}</div></div>`;
+}
+$("#aAdd").onclick = () => {
+  const name = $("#aName").value.trim(); if (!name) { toast("Add her name."); return; }
+  const stage = $("#aStage").value, id = "u" + Date.now(), p = addDays(NOW(), 3); p.setHours(10,0,0,0);
+  leads.push({id, name, phone:$("#aPhone").value.trim(), src:$("#aSrc").value, stage, payday: stage === "waiting" ? p.toISOString() : undefined, added:new Date().toISOString(), mine:true});
+  save(); $("#aName").value = ""; $("#aPhone").value = ""; renderDesk(); toast(`${name} added. Your voice note and brochure are on their way.`);
+};
+$("#reset").onclick = () => { ["en.leads","en.seqOff","en.sent","en.page"].forEach(k => localStorage.removeItem(k)); leads = sample(); seqOff = {}; sentEarly = {}; Object.assign(P, {step:"browse", plan:"klarna", name:"", phone:"", ig:"", agree:false, payday:""}); renderDesk(); toast("Demo reset."); };
+
+/* ---------- 4. deal ---------- */
+function renderDeal(){
+  $("#feeT").textContent = gbp(C.fee);
+  const net = C.founding - C.fee;
+  $("#math").innerHTML = `<p class="kick">The simple maths</p><p style="margin:10px 0 0">Every student who enrols through the system pays you <b>${gbp(C.founding)}</b>, and you pay me <b>${gbp(C.fee)}</b>, so you keep <b>${gbp(net)}</b>. If the payday reminder wins back just one person who was “waiting on money”, it has paid for itself ${Math.floor(C.founding / C.fee)} times over. A full founding group of ${C.seats} is ${gbp(C.founding * C.seats)} in, and ${gbp(C.fee * C.seats)} to me.</p>`;
+  $("#replyA").href = `https://wa.me/${C.aryaPhone}?text=${encodeURIComponent("Hi Arya! Let's do it, set up the enrolment page before Sunday 20th 🤍")}`;
+}
+
+/* ---------- live countdown ---------- */
+setInterval(() => { if (view === "page" && P.step === "browse") { const el = document.querySelector("#pageScreen .cd .n"); if (el) el.outerHTML = countdown(); } }, 30000);
+
+show(location.hash.slice(1).split("?")[0] || "page");
+</script>
+</body>
+</html>
