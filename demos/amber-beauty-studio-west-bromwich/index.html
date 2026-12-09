@@ -86,6 +86,10 @@ nav.main a:hover{color:#fff}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(227,199,153,.25);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--chalk)}
 .chip svg{width:15px;height:15px;color:var(--gold)}
 .stage{position:relative;aspect-ratio:4/5;border-radius:220px 220px 28px 28px;background:linear-gradient(170deg,#2A201F,#151012 70%);border:1px solid rgba(227,199,153,.18);overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.8)}
+.stage img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateY(-2%)}}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,12,13,.85))}
+.stage-label{z-index:2}
 .stage svg.strands{position:absolute;inset:0;width:100%;height:100%}
 .strands path{fill:none;stroke-linecap:round}
 .strands .s{animation:sway 7s ease-in-out infinite alternate;transform-origin:50% 0}
@@ -132,7 +136,7 @@ nav.main a:hover{color:#fff}
 .ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 @media (max-width:920px){.ba-wrap{grid-template-columns:1fr}}
 .ba{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;user-select:none;touch-action:pan-y;border:1px solid var(--line);background:#1A1415}
-.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba .after{clip-path:inset(0 0 0 50%)}
 .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold-2);transform:translateX(-1px)}
 .ba .knob{position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;background:var(--gold-2);transform:translate(-50%,-50%);display:grid;place-items:center;color:#1B1412;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -248,15 +252,21 @@ nav.main a:hover{color:#fff}
 @media (max-width:860px){.ig-grid{grid-template-columns:1fr 1fr}}
 .ig{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;display:flex;align-items:flex-end;padding:18px;isolation:isolate}
 .ig::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .6s var(--ease)}
+.ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.ig:hover img{transform:scale(1.06)}
 .ig:hover::before{transform:scale(1.06)}
 .ig b{font:400 22px/1.15 var(--serif);display:block}
 .ig small{opacity:.8;font-size:12.5px}
 .ig .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center}
-.ig1::before{background:radial-gradient(circle at 30% 20%,#5A3D33,transparent 60%),linear-gradient(160deg,#2B1E1B,#0F0B0B)}
-.ig2::before{background:radial-gradient(circle at 70% 30%,#9C6B55,transparent 55%),linear-gradient(160deg,#3B2723,#160F0E)}
-.ig3::before{background:radial-gradient(circle at 40% 70%,#C9A26A,transparent 55%),linear-gradient(160deg,#4A3326,#17100D)}
-.ig4::before{background:radial-gradient(circle at 60% 20%,#B9776A,transparent 55%),linear-gradient(160deg,#3A2421,#120C0C)}
-.ig::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(100deg,transparent 0 7px,rgba(255,255,255,.04) 7px 8px)}
+.ig1::before{background:linear-gradient(180deg,transparent 45%,rgba(10,8,8,.85))!important;}
+.igx1::before{background:radial-gradient(circle at 30% 20%,#5A3D33,transparent 60%),linear-gradient(160deg,#2B1E1B,#0F0B0B)}
+.ig2::before{background:linear-gradient(180deg,transparent 45%,rgba(10,8,8,.85))!important;}
+.igx2::before{background:radial-gradient(circle at 70% 30%,#9C6B55,transparent 55%),linear-gradient(160deg,#3B2723,#160F0E)}
+.ig3::before{background:linear-gradient(180deg,transparent 45%,rgba(10,8,8,.85))!important;}
+.igx3::before{background:radial-gradient(circle at 40% 70%,#C9A26A,transparent 55%),linear-gradient(160deg,#4A3326,#17100D)}
+.ig4::before{background:linear-gradient(180deg,transparent 45%,rgba(10,8,8,.85))!important;}
+.igx4::before{background:radial-gradient(circle at 60% 20%,#B9776A,transparent 55%),linear-gradient(160deg,#3A2421,#120C0C)}
+
 
 /* aftercare + faq */
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
@@ -360,10 +370,10 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
     </div>
 
     <div class="reveal" style="position:relative">
-      <div class="stage" aria-hidden="true">
-        <svg class="strands" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" id="heroStrands"></svg>
+      <div class="stage">
+        <img class="photo" src="img/hero.jpg" alt="Glossy, straight dark hair after a smoothing treatment at Amber Beauty Studio" fetchpriority="high">
         <div class="shine"></div>
-        <div class="stage-label">the Kerasmooth finish</div>
+        <div class="stage-label">real client · smoothing finish</div>
       </div>
       <div class="float f1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8c4 0 7 2 7 6M19 8c-4 0-7 2-7 6"/></svg></span><div><b>Frizz-free for months</b><span>Kerasmooth smoothing</span></div></div>
       <div class="float f2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Deposit paid · £25</b><span>Saturday, 11:00 secured</span></div></div>
@@ -398,7 +408,7 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
       <article class="card reveal"><span class="num">02</span><h3>Permanent straightening</h3><p>Pin-straight, sleek hair that stays straight until it grows out. Ideal for thick, unruly hair.</p><div class="meta"><span>3 to 4 hrs</span><strong>from £150</strong></div></article>
       <article class="card reveal"><span class="num">03</span><h3>Layer cut, keep your length</h3><p>Soft, face-framing layers that add movement and bounce without losing length.</p><div class="meta"><span>45 mins</span><strong>£30</strong></div></article>
       <article class="card reveal"><span class="num">04</span><h3>Highlights</h3><p>Sun-kissed, dimensional colour from subtle babylights to full-head highlights.</p><div class="meta"><span>2 to 3 hrs</span><strong>from £65</strong></div></article>
-      <article class="card reveal"><span class="num">05</span><h3>4c curly hair care</h3><p>Moisture, definition and gentle treatments made for tight, coily textures.</p><div class="meta"><span>1.5 hrs</span><strong>from £55</strong></div></article>
+      <article class="card reveal"><span class="num">05</span><h3>Colour without bleach</h3><p>Rich, glossy brunette tones with no bleach damage and no dryness. Just shine.</p><div class="meta"><span>2 hrs</span><strong>from £70</strong></div></article>
     </div>
   </div>
 </section>
@@ -408,14 +418,14 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
   <div class="wrap ba-wrap">
     <div class="reveal">
       <div class="ba" id="ba">
-        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" id="frizz" aria-hidden="true"></svg>
-        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" id="smooth" class="after" aria-hidden="true"></svg>
+        <img src="img/before.jpg" alt="Client hair before: dry, frizzy lengths">
+        <img src="img/after.jpg" id="smooth" class="after" alt="Same client after: sleek, glossy, straight hair">
         <span class="lbl l">Before</span><span class="lbl r">After</span>
         <div class="handle" id="baH"></div>
         <div class="knob" id="baK"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
       </div>
-      <p class="note">Drag to compare. On the live site, Harman's real transformation photos go here.</p>
+      <p class="note">Drag to compare. A real client of Harman's, before and after smoothing.</p>
     </div>
     <div class="reveal">
       <span class="eyebrow">Real results</span>
@@ -423,7 +433,7 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
       <p class="lead">Clients decide with their eyes. Before-and-after sliders for every treatment let new clients see exactly what they're booking, then book it on the spot.</p>
       <div class="stats">
         <div class="stat"><b>6 yrs</b><span>experience in the UK</span></div>
-        <div class="stat"><b>190+</b><span>posts of real client work</span></div>
+        <div class="stat"><b>No bleach</b><span>glossy colour, no damage</span></div>
         <div class="stat"><b>24/7</b><span>online booking</span></div>
       </div>
       <a class="btn btn-gold" style="margin-top:34px" href="#book">Book your transformation</a>
@@ -554,16 +564,16 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
 <section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">As seen on Instagram</span><h2 style="margin-top:16px">Real clients.<br><em>Real transformations.</em></h2></div>
+      <div><span class="eyebrow">As seen on Instagram</span><h2 style="margin-top:16px">Harman's work.<br><em>Real transformations.</em></h2></div>
       <a class="btn btn-ink" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener">@amberbeautystudio1</a>
     </div>
     <div class="ig-grid">
-      <a class="ig ig1 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Permanent straightening</b><small>Reel · Instagram</small></span></a>
-      <a class="ig ig2 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Layer cut without cutting your length</b><small>Reel · Instagram</small></span></a>
-      <a class="ig ig3 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><span class="play">▶</span><span><b>4c curly hair</b><small>Highlight · Instagram</small></span></a>
-      <a class="ig ig4 reveal" href="https://www.tiktok.com/@harmanbassixx" target="_blank" rel="noopener"><span class="play">▶</span><span><b>Satisfied clients</b><small>More on TikTok</small></span></a>
+<a class="ig ig1 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><img src="img/after.jpg" alt="Sleek, glossy straight hair after smoothing" loading="lazy"><span class="play">▶</span><span><b>Smoothing transformation</b><small>Reel · Instagram</small></span></a>
+<a class="ig ig2 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><img src="img/balayage.jpg" alt="Long, layered hair with soft brown highlights" loading="lazy"><span class="play">▶</span><span><b>Soft brunette highlights</b><small>Reel · Instagram</small></span></a>
+<a class="ig ig3 reveal" href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener"><img src="img/colour.jpg" alt="Client with glossy, rich brown hair colour" loading="lazy"><span class="play">▶</span><span><b>Hair colour without bleach</b><small>Reel · Instagram</small></span></a>
+<a class="ig ig4 reveal" href="https://www.tiktok.com/@harmanbassixx" target="_blank" rel="noopener"><img src="img/straight.jpg" alt="Long, straight, shiny hair with brown tones" loading="lazy"><span class="play">▶</span><span><b>Long, glossy &amp; healthy</b><small>More on TikTok</small></span></a>
     </div>
-    <p class="disclaimer" style="text-align:center;margin-top:20px">On the live site, these tiles show your latest reels automatically.</p>
+    <p class="disclaimer" style="text-align:center;margin-top:20px">Real work from Harman's reels. On the live site, these update with your latest posts automatically.</p>
   </div>
 </section>
 
@@ -607,7 +617,7 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
         <ul class="hours" id="hours"></ul>
         <div class="socials">
           <a class="btn btn-gold btn-sm" href="#book">Book a slot</a>
-          <a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=West+Bromwich" target="_blank" rel="noopener">Directions</a>
+          <a class="btn btn-ghost btn-sm" href="tel:+447308727257">Call 07308 727257</a>
         </div>
       </div>
       <div class="loc reveal">
@@ -618,6 +628,7 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
           <li><span>Instagram</span><a href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener">@amberbeautystudio1</a></li>
           <li><span>TikTok</span><a href="https://www.tiktok.com/@harmanbassixx" target="_blank" rel="noopener">@harmanbassixx</a></li>
           <li><span>Facebook</span><span>Bassi Harman</span></li>
+          <li><span>Call / WhatsApp</span><a href="https://wa.me/447308727257" target="_blank" rel="noopener">07308 727257</a></li>
           <li><span>Bookings</span><span>Online, 24/7</span></li>
         </ul>
         <div class="socials"><a class="btn btn-ghost btn-sm" href="#owner">See the owner view →</a></div>
@@ -667,7 +678,7 @@ footer{background:var(--ink);color:var(--chalk-dim);padding:60px 0 110px;font-si
 </footer>
 
 <nav class="mbar" aria-label="Quick actions">
-  <a href="https://www.instagram.com/amberbeautystudio1/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://wa.me/447308727257" target="_blank" rel="noopener">WhatsApp</a>
   <a class="go" href="#book">Book now</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -688,6 +699,7 @@ var MENU=[
   {id:"highfull",n:"Full head highlights",d:"Includes toner & blow-dry",p:95,m:180,from:1},
   {id:"highhalf",n:"Half head highlights",d:"Includes toner & blow-dry",p:65,m:120,from:1},
   {id:"layer",n:"Layer cut (keep your length)",d:"Cut, wash & blow-dry",p:30,m:45},
+  {id:"colour",n:"Hair colour without bleach",d:"Glossy tone, no damage or dryness",p:70,m:120,from:1},
   {id:"curly",n:"4c curly hair treatment",d:"Deep moisture & definition",p:55,m:90,from:1},
   {id:"blow",n:"Wash & blow-dry",d:"Smooth or bouncy finish",p:22,m:40}]},
  {cat:"Brows & Lashes",items:[
@@ -719,26 +731,11 @@ function total(ids){return ids.reduce(function(s,id){return s+ALL[id].p},0)}
 function dur(ids){return ids.reduce(function(s,id){return s+ALL[id].m},0)}
 function fmtDur(m){var h=Math.floor(m/60),r=m%60;return (h?h+" hr"+(h>1?"s":""):"")+(h&&r?" ":"")+(r?r+" mins":"")||"0 mins"}
 
-/* ---------- hero strands ---------- */
-(function(){var svg=$("#heroStrands"),NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"g");g.setAttribute("class","s");
- var defs=document.createElementNS(NS,"defs");defs.innerHTML='<linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A24"/><stop offset=".45" stop-color="#8A5E45"/><stop offset=".7" stop-color="#C9A26A"/><stop offset="1" stop-color="#5A3D30"/></linearGradient>';svg.appendChild(defs);
- for(var i=0;i<70;i++){var x=40+i*4.6,p=document.createElementNS(NS,"path"),w=Math.sin(i*.7)*10;
-  p.setAttribute("d","M"+x+" -10 C "+(x+w)+" 140, "+(x-w*1.4)+" 300, "+(x+w*.6+i*.2)+" 520");
-  p.setAttribute("stroke","url(#hg)");p.setAttribute("stroke-width",(1+((i*37)%5)/3).toFixed(2));p.setAttribute("opacity",(.35+((i*13)%10)/16).toFixed(2));g.appendChild(p)}
- svg.appendChild(g)})();
-
 /* marquee */
 (function(){var w=["Kerasmooth","Permanent straightening","Brow lamination","Lash lift + tint","Threading","Highlights","Layer cuts","Waxing","4c curly care","Facials"];var h=w.map(function(t){return "<span>"+t+"</span><span>✦</span>"}).join("");$("#mq").innerHTML=h+h})();
 
 /* ---------- before/after art ---------- */
-(function(){var NS="http://www.w3.org/2000/svg";
- function bg(svg,id,a,b){var d=document.createElementNS(NS,"defs");d.innerHTML='<radialGradient id="'+id+'" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient>';svg.appendChild(d);var r=document.createElementNS(NS,"rect");r.setAttribute("width","400");r.setAttribute("height","400");r.setAttribute("fill","url(#"+id+")");svg.appendChild(r)}
- var f=$("#frizz"),s=$("#smooth");bg(f,"bgf","#2A2221","#121010");bg(s,"bgs","#3A2B25","#140F0E");
- var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
- for(var i=0;i<90;i++){var x=20+i*4.1,d="M"+x+" -5",y=-5;while(y<410){var nx=x+(rnd()-.5)*34,ny=y+12+rnd()*16;d+=" Q "+(x+(rnd()-.5)*40)+" "+(y+8)+" "+nx+" "+ny;x=nx;y=ny}
-  var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",rnd()>.5?"#7A5A48":"#5A4236");p.setAttribute("stroke-width",(.6+rnd()*1.2).toFixed(2));p.setAttribute("opacity",(.4+rnd()*.5).toFixed(2));f.appendChild(p)}
- var d2=document.createElementNS(NS,"defs");d2.innerHTML='<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A3D30"/><stop offset=".45" stop-color="#C9A26A"/><stop offset=".55" stop-color="#F0D8A8"/><stop offset=".7" stop-color="#9C6B55"/><stop offset="1" stop-color="#4A3226"/></linearGradient>';s.appendChild(d2);
- for(var j=0;j<90;j++){var X=20+j*4.1,q=document.createElementNS(NS,"path");q.setAttribute("d","M"+X+" -5 C "+(X+3)+" 130, "+(X-3)+" 270, "+(X+1)+" 410");q.setAttribute("fill","none");q.setAttribute("stroke","url(#sg)");q.setAttribute("stroke-width","1.6");q.setAttribute("opacity",(.55+(j%5)/12).toFixed(2));s.appendChild(q)}
+(function(){
  var range=$("#ba input"),after=$("#smooth"),H=$("#baH"),K=$("#baK");
  function set(v){after.style.clipPath="inset(0 0 0 "+v+"%)";H.style.left=v+"%";K.style.left=v+"%"}
  range.addEventListener("input",function(){set(range.value)});set(50);
@@ -800,7 +797,7 @@ $$("[data-pay]").forEach(function(b){b.addEventListener("click",function(){
   var all=load();all.unshift(lastBooking);save(all.slice(0,20));
   $("#ref").textContent="Booking ref "+ref;
   $("#ticket").innerHTML='<div><span>Name</span><b>'+esc(lastBooking.name)+'</b></div><div><span>When</span><b>'+lastBooking.when+'</b></div><div><span>Treatments</span><b style="text-align:right">'+lastBooking.items.join(", ")+'</b></div><div><span>Deposit paid</span><b>'+money(lastBooking.dep)+'</b></div><div><span>To pay in studio</span><b>'+money(lastBooking.total-lastBooking.dep)+'</b></div>';
-  $("#waMsg").href="https://wa.me/?text="+encodeURIComponent("Hi Harman, I've just booked "+lastBooking.items.join(", ")+" for "+lastBooking.when+" (ref "+ref+"). See you then! - "+lastBooking.name);
+  $("#waMsg").href="https://wa.me/447308727257?text="+encodeURIComponent("Hi Harman, I've just booked "+lastBooking.items.join(", ")+" for "+lastBooking.when+" (ref "+ref+"). See you then! - "+lastBooking.name);
   go(5);renderDash();toast("Deposit paid · booking confirmed")},1300)})});
 $("#ics").addEventListener("click",function(){if(!lastBooking)return;var p=function(n){return (n<10?"0":"")+n},f=function(t){var d=new Date(t);return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(d.getUTCHours())+p(d.getUTCMinutes())+"00Z"};
  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Amber Beauty Studio//EN","BEGIN:VEVENT","UID:"+lastBooking.ref+"@amberbeautystudio","DTSTAMP:"+f(Date.now()),"DTSTART:"+f(lastBooking.start),"DTEND:"+f(lastBooking.start+lastBooking.mins*60000),"SUMMARY:Amber Beauty Studio - "+lastBooking.items.join(", "),"LOCATION:Amber Beauty Studio, West Bromwich","DESCRIPTION:Ref "+lastBooking.ref+". Deposit paid "+money(lastBooking.dep)+".","BEGIN:VALARM","TRIGGER:-PT24H","ACTION:DISPLAY","DESCRIPTION:Reminder","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
